@@ -10,6 +10,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Güvenlik: yalnızca bilinen kaynaklardan script, <object>/<base> kapalı, formlar yalnızca kendi sitemize -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://ayetinvakti.github.io https://www.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <!-- Güvenlik: sayfa başka bir sitenin içine (iframe) gömülürse kendini en üste taşır (clickjacking koruması) -->
+    <script>(function(){try{if(window.top===window.self)return;void window.top.location.origin;}catch(e){document.documentElement.style.display='none';try{window.top.location.replace(location.href);}catch(x){}}})();</script>
     <title>Ayetin Vakti | Namaz Vakitleri, Kıble, Kur'an ve Dualar</title>
     <meta name="description" content="Namaz vakitleri, kıble pusulası, Kur'an okuma, günlük dualar, zekat hesaplama, imsakiye, kaza namazı ve daha fazlası tek uygulamada. Ücretsiz, reklamsız.">
     <link rel="canonical" href="https://ayetinvakti.github.io/">
@@ -2031,8 +2035,8 @@
         const codeInput = document.getElementById('roomCodeInput');
         const code = codeInput ? codeInput.value.trim() : '';
         
-        if (!code) {
-            alert("Lütfen oda kodu girin!");
+        if (!/^\d{4}$/.test(code)) {
+            alert("Lütfen 4 haneli oda kodunu girin!");
             return;
         }
 
@@ -2081,14 +2085,14 @@
 
             const rivalOnline = (playerRole === 'p1') ? data.p2Online : data.p1Online;
 
-            let myScore = (playerRole === 'p1') ? (data.p1Score || 0) : (data.p2Score || 0);
-            let rivalScore = (playerRole === 'p1') ? (data.p2Score || 0) : (data.p1Score || 0);
+            let myScore = safeScore((playerRole === 'p1') ? data.p1Score : data.p2Score);
+            let rivalScore = safeScore((playerRole === 'p1') ? data.p2Score : data.p1Score);
 
             document.getElementById('score-p1').innerText = `Sen: ${myScore}`;
             document.getElementById('score-p2').innerText = `Rakip: ${rivalScore}`;
 
             const qList = duelList();
-            const targetQ = data.currentQ !== undefined ? data.currentQ : 0;
+            const targetQ = (Number.isInteger(data.currentQ) && data.currentQ >= 0) ? data.currentQ : 0;
 
             // DÜZELTME: Oyun normal bittiyse önce bu kontrol edilir (hükmen galibiyet hatası giderildi)
             if (targetQ >= qList.length) {
@@ -2125,12 +2129,18 @@
         });
     }
 
+    // Güvenlik: Firebase'den gelen skor yalnızca makul bir sayı olabilir (metin/HTML kabul edilmez)
+    function safeScore(v) {
+        const n = Number(v);
+        return (Number.isFinite(n) && n >= 0) ? Math.min(Math.floor(n), 9999) : 0;
+    }
+
     function showDuelResultScreen(data, isDisconnected) {
         document.getElementById('duel-active-content').style.display = 'none';
         document.getElementById('duel-result-view').style.display = 'block';
 
-        const myScore = (playerRole === 'p1') ? (data.p1Score || 0) : (data.p2Score || 0);
-        const rivalScore = (playerRole === 'p1') ? (data.p2Score || 0) : (data.p1Score || 0);
+        const myScore = safeScore((playerRole === 'p1') ? data.p1Score : data.p2Score);
+        const rivalScore = safeScore((playerRole === 'p1') ? data.p2Score : data.p1Score);
 
         const scoresText = document.getElementById('duel-final-scores-text');
         const winnerText = document.getElementById('duel-winner-announcement');
