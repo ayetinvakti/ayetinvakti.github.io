@@ -11,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Güvenlik: yalnızca bilinen kaynaklardan script, <object>/<base> kapalı, formlar yalnızca kendi sitemize -->
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://ayetinvakti.github.io https://www.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://ayetinvakti.github.io https://www.gstatic.com https://*.firebaseio.com; style-src 'self' 'unsafe-inline' https://ayetinvakti.github.io; img-src 'self' data: https://ayetinvakti.github.io; font-src 'self' data:; connect-src 'self' https://api.aladhan.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseio.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <!-- Güvenlik: sayfa başka bir sitenin içine (iframe) gömülürse kendini en üste taşır (clickjacking koruması) -->
     <script>(function(){try{if(window.top===window.self)return;void window.top.location.origin;}catch(e){document.documentElement.style.display='none';try{window.top.location.replace(location.href);}catch(x){}}})();</script>
     <title>Ayetin Vakti | Namaz Vakitleri, Kıble, Kur'an ve Dualar</title>
