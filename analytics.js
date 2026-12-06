@@ -1,4 +1,4 @@
-/* Ayetin Vakti sayaç - SÜRÜM 4 */
+/* Ayetin Vakti sayaç - SÜRÜM 5 (App Check eklendi) */
 /* Ayetin Vakti - anonim ziyaret sayacı
  * Yalnızca toplu sayaçlar tutar (ziyaret, benzersiz cihaz, sayfa, dil, uygulama/tarayıcı, işletim sistemi).
  * Kişi/cihaz kimliği, IP, konum veya metin SUNUCUYA YAZILMAZ.
@@ -21,6 +21,8 @@
         appId: '1:82274501389:web:d1fe62be335b523afee644'
     };
     var SDK = 'https://www.gstatic.com/firebasejs/9.22.1/';
+    // App Check (reCAPTCHA Enterprise) site anahtarı - genel anahtardır, gizli değildir
+    var AC_KEY = '6Le92EAuAAAAAJLgpXTXAX0TPiONBJqS-uoPuoNi';
     // Firebase kuralları da yalnızca bu adları kabul eder
     var KNOWN = ['ana-sayfa', '5-5-namaz', 'namaz-ogretmeni', 'zikirmatik', 'gunun-ayeti', 'ayarlar', 'kuran-oku',
         'namaz-vakitleri', 'kible-pusulasi', 'islami-tabu', 'ayet-asistan', 'dini-gunler', 'yakindaki-camiler',
@@ -54,9 +56,12 @@
         }));
     }
     function ready() {
-        if (window.firebase && firebase.database) return Promise.resolve();
-        if (window.firebase && firebase.initializeApp) return loadScripts([SDK + 'firebase-database-compat.js']);
-        return loadScripts([SDK + 'firebase-app-compat.js', SDK + 'firebase-database-compat.js']);
+        // Eksik olan parçaları yükle (app -> app-check -> database sırasıyla çalışır)
+        var need = [];
+        if (!(window.firebase && firebase.initializeApp)) need.push(SDK + 'firebase-app-compat.js');
+        if (!(window.firebase && firebase.appCheck)) need.push(SDK + 'firebase-app-check-compat.js');
+        if (!(window.firebase && firebase.database)) need.push(SDK + 'firebase-database-compat.js');
+        return need.length ? loadScripts(need) : Promise.resolve();
     }
 
     var inflight = {};
@@ -65,6 +70,12 @@
         try {
             var app = null;
             try { app = firebase.app('av-stats'); } catch (e) { app = firebase.initializeApp(CFG, 'av-stats'); }
+            // App Check: başarısız olsa bile sayaç çalışmaya devam eder (zorunlu moda geçilene kadar)
+            try {
+                if (firebase.appCheck && AC_KEY) {
+                    firebase.appCheck(app).activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(AC_KEY), true);
+                }
+            } catch (e) {}
             db = app.database();
         } catch (e) { return; }
 
