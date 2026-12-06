@@ -317,8 +317,8 @@
         }
 
         /* Drawer & Modal */
-        .drawer-overlay, .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; pointer-events: none; transition: 0.3s; }
-        .drawer-overlay.active, .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .drawer-overlay, .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+        .drawer-overlay.active, .modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
         .drawer { position: fixed; top: 0; left: -300px; width: 300px; height: 100%; background: var(--drawer-bg); z-index: 1001; transition: 0.3s; padding: 20px; overflow-y: auto; }
         .drawer.active { left: 0; }
         .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
@@ -627,8 +627,8 @@
         html[dir="rtl"] .hw-sw.on::after { transform: translateX(-20px); }
 
         /* Site içi arama */
-        .sr-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-        .sr-overlay.active { opacity: 1; pointer-events: auto; }
+        .sr-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1002; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0.2s; }
+        .sr-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
         .sr-panel { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 50%; transform: translateX(-50%); width: 92%; max-width: 460px; max-height: 78vh; display: flex; flex-direction: column; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
         .sr-bar { display: flex; gap: 8px; align-items: center; }
         .sr-input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 16px; outline: none; }
