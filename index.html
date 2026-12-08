@@ -266,6 +266,11 @@
         .mode-tab-btn { flex: 1; background: rgba(0,0,0,0.02); border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center; }
         .mode-tab-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
 
+        .len-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .len-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .len-chips { display: flex; gap: 6px; }
+        .len-chip { flex: none; min-width: 40px; padding: 6px 10px; }
+        .len-hint { font-size: 0.72rem; color: var(--text-muted); width: 100%; }
         .quiz-question { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
         .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
         .quiz-option-btn { background: rgba(0,0,0,0.02); border: 1px solid var(--border-color); color: var(--text-color); padding: 10px 14px; border-radius: 10px; text-align: left; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
@@ -913,6 +918,11 @@
         </div>
 
         <div id="solo-quiz-area">
+            <div class="len-row">
+                <span class="len-label" id="solo-len-label">Soru sayısı:</span>
+                <div class="len-chips" id="solo-len-chips"></div>
+                <span class="len-hint" id="solo-len-hint" style="display:none;"></span>
+            </div>
             <div id="solo-question-view">
                 <div class="quiz-question" id="quiz-question-text">Yükleniyor...</div>
                 <div class="quiz-options" id="quiz-options-container"></div>
@@ -931,6 +941,10 @@
 
         <div id="duel-quiz-area" style="display: none;">
             <div id="duel-setup-view">
+                <div class="len-row">
+                    <span class="len-label" id="duel-len-label">Soru sayısı:</span>
+                    <div class="len-chips" id="duel-len-chips"></div>
+                </div>
                 <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">Arkadaşınla ortak tur halinde kapışmak için oda kur ya da kodu gir:</div>
                 <div class="dueling-lobby">
                     <button class="duel-action-btn fin-btn" onclick="createDuelRoom()">Oda Kur ve Kod Üret 🌙</button>
@@ -1298,16 +1312,16 @@
             "Kur'an'da besmele ile başlamayan tek sure Tevbe Suresidir.",
             "Neml Suresi'nde hem başında hem de içinde olmak üzere iki kez besmele geçen tek suredir.",
             "İslamiyet'te ilk müezzin olan Hz. Bilal-i Habeşi, güzel sesli ve sadakatiyle tanınır.",
-            "Kabe'nin örtüsü (Kisve) her yıl hac mevsiminde yenilenmektedir.",
+            "Kâbe'nin örtüsü (Kisve) her yıl yenilenir; 2022'den beri Hicrî yılbaşında (1 Muharrem) değiştirilmektedir.",
             "Hira Mağarası, Mekke yakınlarındaki Nur Dağı üzerinde yer almaktadır.",
             "Mescid-i Nebevi, Hz. Muhammed (s.a.v.) tarafından Medine'de inşa ettirilmiştir.",
             "İslam'ın ilk yıllarında ilk kıble Mescid-i Aksa idi, daha sonra Kabe'ye çevrildi.",
             "Kur'an'da adı geçen tek sahabe, Ahzab Suresi'nde geçen Hz. Zeyd bin Harise'dir.",
             "Zemzem suyu yüzyıllardır tükenmeyen, mübarek kabul edilen özel bir sudur.",
             "İslam takvimine (Hicri Takvim) göre yılbaşı Muharrem ayı ile başlar.",
-            "Peygamber Efendimiz'in kabr-i şerifi Mescid-i Nebevi içerisinde 'Ravza-i Mutahhara'da yer alır.",
+            "Peygamber Efendimiz'in kabr-i şerifi Mescid-i Nebevî'nin içinde, Hz. Âişe'nin odası olan Hücre-i Saâdet'te bulunur; kabri ile minberi arasındaki bölüme Ravza-i Mutahhara denir.",
             "Meryem Suresi, Kur'an'da bir kadın ismiyle anılan tek suredir.",
-            "Yasin Suresi, Hz. Muhammed (s.a.v.) tarafından 'Kur'an'ın kalbi' olarak nitelendirilmiştir.",
+            "Hadis kaynaklarında Yâsîn sûresinin faziletine dair rivayetler vardır; bunlardan birinde sûre 'Kur'an'ın kalbi' diye anılır (Tirmizî).",
             "İslam'da ilk şehit olan kadın Hz. Sümeyye'dir.",
             "Ashab-ı Kehf (Mağara Arkadaşları) hikayesi Kehf Suresi'nde anlatılmaktadır.",
             "Sevr Mağarası, hicret sırasında Hz. Muhammed (s.a.v.) ve Hz. Ebû Bekir'in saklandığı mağaradır.",
@@ -1315,46 +1329,46 @@
             "İslam'da ilk camii Kuba Mescidi'dir; hicret esnasında Medine yakınlarında inşa edilmiştir.",
             "Kur'an-ı Kerim'in inmeye başladığı gece Kadir Gecesi olarak adlandırılır.",
             "Ayetel Kürsi, Bakara Suresi'nin 255. ayetidir ve Allah'ın azametini anlatır.",
-            "İslam'da ilk yazılı anayasa Medine Sözleşmesi olarak kabul edilir.",
+            "Medine Vesikası, Peygamberimiz'in Medine'de Müslümanlar, Yahudiler ve diğer topluluklar arasında düzenlediği yazılı belgedir; Muhammed Hamîdullah gibi araştırmacılar onu bilinen ilk yazılı anayasa sayar.",
             "Peygamber Efendimiz'in lakabı vahiy gelmeden önce de 'El-Emin' (Güvenilir) idi.",
-            "İslam'da anne haklarına verilen önem 'Cennet annelerin ayakları altındadır' hadisiyle vurgulanmıştır.",
-            "İslam'ın inanç esasları 6, şartları ise 5 tanedir.",
-            "Kurban ibadeti Hz. İbrahim'in oğlu Hz. İsmail'i kurban etme imtihanına dayanır.",
-            "Hac ibadeti sadece Zilhicce ayında belirli günlerde yapılır.",
+            "Bir adam 'İnsanlar içinde güzel arkadaşlığıma en layık kimdir?' diye sorunca Peygamberimiz üç kez 'Annen', ardından 'Baban' buyurmuştur (Buhârî, Müslim).",
+            "İslam'ın şartı 5, imanın şartı 6 tanedir.",
+            "Kurban ibadeti, Hz. İbrahim'in oğlunu Allah'ın emrine uyarak kurban etmeye hazırlanmasını ve Allah'ın ona büyük bir kurbanlık fidye vermesini hatırlatır (Sâffât 37/102-107).",
+            "Haccın menâsiki (arefe vakfesi, şeytan taşlama, kurban, ziyaret tavafı) Zilhicce ayının belirli günlerinde yapılır.",
             "Ramazan ayı Kur'an'ın indirildiği aydır ve oruç bu ayda farz kılınmıştır.",
-            "Zekat, İslam'ın köprü görevi gören mali ibadetlerinden biridir.",
+            "Zekât, İslam'ın beş şartından biridir ve malî bir ibadettir; Kur'an'da çoğu yerde namazla birlikte anılır.",
             "Kelime-i Şehadet getirmek İslam'ın temel şartlarının ilki kabul edilir.",
-            "Cuma namazı, cemaatle kılınması farz olan haftalık bayram niteliğinde bir namazdır.",
-            "Miraç Kandili, Peygamberimiz'in göğe yükseldiği ve namazın farz kılındığı gecedir.",
-            "Berat Kandili, ramazan ayının habercisi olan ve affın arandığı mübarek bir gecedir.",
-            "Mevlid Kandili, Peygamber Efendimiz'in dünyaya teşrif ettiği gecedir.",
-            "Regaib Kandili, üç ayların başlangıcında yer alan mübarek gecelerdendir.",
-            "İslam'da ilim öğrenmek kadın ve erkek her müslümana farzdır.",
+            "Cuma namazı, şartlarını taşıyan erkeklere farz olan haftalık cemaat namazıdır.",
+            "Miraç Kandili Recep ayının 27. gecesi olarak anılır; Miraç'ta beş vakit namaz farz kılınmıştır.",
+            "Berat Kandili Şâban ayının 15. gecesidir; Ramazan'dan önce gelen bu gece tövbe ve af dileme vesilesi sayılır.",
+            "Mevlid Kandili Rebiülevvel ayının 12. gecesidir ve Peygamberimiz'in doğumu anısına kandil olarak anılır.",
+            "Regaib Kandili Recep ayının ilk Cuma gecesine denk gelir ve üç ayların başlangıcı sayılır.",
+            "Kur'an'da 'Hiç bilenlerle bilmeyenler bir olur mu?' diye sorulur (Zümer 39/9).",
             "Uhud Savaşı'nda okçuların yerini terk etmesi sonucu savaşın gidişatı değişmiştir.",
-            "Bedir Savaşı, İslam tarihinin ilk büyük askerî ve siyasi zaferidir.",
+            "Bedir Savaşı, hicretin 2. yılında Müslümanlarla Mekkeli müşrikler arasında yapılan ilk büyük savaştır.",
             "Hendek Savaşı'nda Medine etrafına kazılan hendeklerle şehir savunulmuştur.",
-            "Veda Hutbesi, Peygamberimiz'in vefatından önce yüz binleri aşan sahabilere yaptığı evrensel hitaptır.",
+            "Veda Hutbesi, Peygamberimiz'in hicretin 10. yılında Veda Haccı sırasında Arafat'ta yaptığı hitaptır.",
             "Ashab-ı Suffa, Mescid-i Nebevi'nin köşesinde ilim öğrenen fakir sahabi grubudur.",
             "Safâ ve Merve tepeleri arasında yapılan yürüyüşe 'Sa'y' denir.",
-            "Hacerü'l-Esved taşı, Kabe'nin köşesinde yer alan cennetten indiğine inanılan kutsal bir taştır.",
-            "Teyemmüm, su bulunamadığı veya kullanılamadığı durumlarda toprakla yapılan manevi temizliktir.",
-            "İslam'da namaz dinin direği olarak kabul edilmiştir."
+            "Hacerü'l-Esved, Kâbe'nin köşesinde yer alır; bir hadis rivayetinde cennetten indiği bildirilir (Tirmizî).",
+            "Teyemmüm, su bulunamadığında veya kullanılamadığında temiz toprakla yapılan kuru abdesttir.",
+            "Hadis kaynaklarında namaz 'dinin direği' diye anılır (Tirmizî)."
         ],
         en: [
             "There are 25 prophets mentioned by name in the Holy Quran, and Prophet Musa (Moses) is mentioned the most.",
             "Surah At-Tawbah is the only chapter in the Quran that does not begin with Bismillah.",
             "Surah An-Naml is the only chapter that contains Bismillah twice: at the beginning and within the text.",
             "Bilal ibn Rabah, the first muezzin in Islam, was widely known for his beautiful voice and loyalty.",
-            "The covering of the Kaaba (Kiswah) is replaced annually during the Hajj season.",
+            "The Kaaba's covering (Kiswah) is replaced once a year; since 2022 this has been done on the Islamic New Year (1 Muharram).",
             "The Cave of Hira is located on Jabal an-Nur near Mecca.",
             "Al-Masjid an-Nabawi was built by Prophet Muhammad (PBUH) in Medina.",
             "In the early days of Islam, Al-Aqsa Mosque was the first Qibla before it was changed to the Kaaba.",
             "Zayd ibn Haritha is the only companion whose name is explicitly mentioned in the Quran (Surah Al-Ahzab).",
             "Zamzam water is a blessed water source that has never dried up for centuries.",
             "The Islamic calendar (Hijri Calendar) begins the year with the month of Muharram.",
-            "The blessed tomb of the Prophet is located inside Al-Masjid an-Nabawi in Rawdah ash-Sharifah.",
+            "The Prophet's blessed tomb lies inside Al-Masjid an-Nabawi, in the room of Aisha (Hujrat as-Sa'adah); the area between the tomb and the minbar is called Rawdah al-Mutahharah.",
             "Surah Maryam is the only chapter in the Quran named after a woman.",
-            "Surah Yasin is described by Prophet Muhammad (PBUH) as the 'heart of the Quran'.",
+            "Hadith sources contain narrations about the virtue of Surah Yasin; in one of them it is called 'the heart of the Quran' (Tirmidhi).",
             "Sumayyah bint Khayyat was the first female martyr in Islam.",
             "The story of the Companions of the Cave (Ashab-ı Kehf) is narrated in Surah Al-Kahf.",
             "The Cave of Thawr is where the Prophet and Abu Bakr took refuge during the Hijra.",
@@ -1362,46 +1376,46 @@
             "Quba Mosque is the first mosque built in Islam, constructed near Medina during the Hijra.",
             "The night the Quran began to be revealed is known as Laylat al-Qadr (The Night of Decree).",
             "Ayat al-Kursi is verse 255 of Surah Al-Baqarah and describes the majesty of Allah.",
-            "The Constitution of Medina is recognized as the first written constitution in Islamic history.",
+            "The Charter of Medina is a written agreement the Prophet made in Medina among Muslims, Jews and other communities; scholars such as Muhammad Hamidullah regard it as the first known written constitution.",
             "Before receiving revelation, Prophet Muhammad was famously known as 'Al-Amin' (The Trustworthy).",
-            "The high status of mothers in Islam is emphasized by the saying 'Paradise is under the feet of mothers.'",
-            "There are 6 articles of faith and 5 pillars of Islam.",
-            "The tradition of Qurbani (Sacrifice) commemorates Prophet Ibrahim's test of faith with Ismail.",
-            "The pilgrimage of Hajj is performed exclusively during specific days in the month of Dhu al-Hijjah.",
+            "When a man asked who deserved his best companionship, the Prophet answered 'Your mother' three times, and then 'Your father' (Bukhari, Muslim).",
+            "There are 5 pillars of Islam and 6 articles of faith.",
+            "Qurbani recalls Prophet Ibrahim's readiness to sacrifice his son in obedience to God, and God's ransom of a great sacrifice (Quran 37:102-107).",
+            "The rites of Hajj (standing at Arafat, stoning, sacrifice, tawaf al-ifadah) are performed on specific days of Dhu al-Hijjah.",
             "Ramadan is the month in which the Quran was revealed, and fasting is obligatory during it.",
-            "Zakat is a mandatory financial obligation designed to support the needy in society.",
+            "Zakat is one of the five pillars of Islam and a financial act of worship; the Quran often mentions it alongside prayer.",
             "Declaring the Shahada is considered the foundational pillar of Islam.",
-            "Friday prayer (Jumu'ah) is a weekly congregational prayer of high religious significance.",
-            "Isra and Mi'raj is the miraculous night journey when the five daily prayers were made mandatory.",
-            "Laylat al-Bara'ah (Bara'ah Night) is a blessed night of forgiveness preceding Ramadan.",
-            "Mawlid an-Nabi marks the birth anniversary of Prophet Muhammad (PBUH).",
-            "Regaib Kandili marks the beginning of the blessed Three Months in the Islamic calendar.",
-            "Seeking knowledge is a mandatory duty for every Muslim, male and female.",
+            "Friday prayer (Jumu'ah) is the weekly congregational prayer obligatory for men who meet its conditions.",
+            "Laylat al-Mi'raj is observed on the night of 27 Rajab; the five daily prayers were made obligatory during the Mi'raj.",
+            "Laylat al-Bara'ah is the night of 15 Sha'ban, observed for repentance and seeking forgiveness before Ramadan.",
+            "Mawlid Kandili is the night of 12 Rabi' al-awwal, observed in commemoration of the Prophet's birth.",
+            "Regaib Kandili falls on the first Friday night of Rajab and marks the start of the Three Months.",
+            "The Quran asks: 'Are those who know equal to those who do not know?' (Az-Zumar 39:9).",
             "The Battle of Uhud taught a crucial lesson about obedience when archers left their positions.",
-            "The Battle of Badr was the first major military and political victory in Islamic history.",
+            "The Battle of Badr, in the 2nd year after the Hijrah, was the first major battle between the Muslims and the Meccan polytheists.",
             "The Battle of the Trench (Khandaq) involved digging a massive defensive ditch around Medina.",
-            "The Farewell Sermon was the final universal address delivered by the Prophet before his passing.",
+            "The Farewell Sermon was delivered by the Prophet at Arafat during the Farewell Pilgrimage, in the 10th year after the Hijrah.",
             "Ashab-suffa were the poor companions who dedicated their lives to learning at Masjid an-Nabawi.",
             "The ritual walking between the hills of Safa and Marwa during Hajj and Umrah is called Sa'y.",
-            "The Black Stone (Hajar al-Aswad) is set into the corner of the Kaaba and holds sacred significance.",
-            "Tayammum is the ritual purification using clean earth or sand when water is unavailable.",
-            "Prayer (Salah) is considered the absolute pillar of the Islamic religion."
+            "The Black Stone (Hajar al-Aswad) is set into a corner of the Kaaba; one hadith narration says it came down from Paradise (Tirmidhi).",
+            "Tayammum is the dry ablution performed with clean earth when water cannot be found or used.",
+            "In hadith sources, prayer (Salah) is described as the pillar of religion (Tirmidhi)."
         ],
         ar: [
             "يوجد 25 نبياً ذُكروا بأسمائهم في القرآن الكريم، وأكثرهم ذكراً هو سيدنا موسى عليه السلام.",
             "سورة التوبة هي السورة الوحيدة في القرآن الكريم التي لا تبدأ بالبسملة.",
             "سورة النمل هي السورة الوحيدة التي وردت فيها البسملة مرتين: في بدايتها وفي ثنايا آياتها.",
             "بلال بن رباح، أول مؤذن في الإسلام، اشتهر بصوته الشجي ووفائه العظيم.",
-            "تُستبدل كسوة الكعبة المشرفة سنوياً خلال موسم الحج.",
+            "تُجدَّد كسوة الكعبة المشرفة مرة كل عام، ومنذ عام 2022 يتم ذلك في مطلع السنة الهجرية (1 محرم).",
             "غار حراء يقع على جبل النور قرب مكة المكرمة.",
             "المسجد النبوي الشريف بناه النبي محمد صلى الله عليه وسلم في المدينة المنورة.",
             "في بداية الإسلام، كان المسجد الأقصى هو القبلة الأولى للمسلمين قبل أن تُحول إلى الكعبة.",
             "زيد بن حارثة هو الصحابي الوحيد الذي ذُكر اسمه صراحة في القرآن الكريم في سورة الأحزاب.",
-            "ماء زمزم هو مصدر مائي مبارك لم ينضب منذ آلاف السنين.",
+            "ماء زمزم هو مصدر مائي مبارك لم ينضب منذ قرون.",
             "يبدأ التقويم الهجري الإسلامي بشهر محرم.",
-            "يقع الروضة الشريفة وقبر النبي صلى الله عليه وسلم داخل المسجد النبوي.",
+            "يقع قبر النبي صلى الله عليه وسلم داخل المسجد النبوي في حجرة السيدة عائشة (الحجرة الشريفة)، وتسمى المنطقة بين القبر والمنبر الروضة المطهرة.",
             "سورة مريم هي السورة الوحيدة في القرآن التي سميت باسم امرأة.",
-            "وصف النبي محمد صلى الله عليه وسلم سورة يس بأنها 'قلب القرآن'.",
+            "وردت في كتب الحديث روايات في فضل سورة يس، وفي إحداها تُسمّى «قلب القرآن» (الترمذي).",
             "سمية بنت خياط هي أول شهيدة في الإسلام.",
             "قصة أصحاب الكهف مذكورة ومفصلة في سورة الكهف.",
             "غار ثور هو المخبأ الذي التجأ إليه النبي صلى الله عليه وسلم وأبو بكر أثناء الهجرة.",
@@ -1409,30 +1423,30 @@
             "مسجد قباء هو أول مسجد بني في الإسلام قرب المدينة المنورة أثناء الهجرة.",
             "الليلة التي بدأ فيها نزول القرآن الكريم تسمى ليلة القدر المباركة.",
             "آية الكرسي هي الآية رقم 255 من سورة البقرة وتصف عظمة الله وقدرته.",
-            "صحيفة المدينة تعتبر أول دستور مكتوب في تاريخ الإسلام.",
+            "صحيفة المدينة وثيقة كتبها النبي صلى الله عليه وسلم في المدينة بين المسلمين واليهود وغيرهم، ويعدّها باحثون مثل محمد حميد الله أول دستور مكتوب معروف.",
             "قبل البعثة النبوية، اشتهر النبي محمد صلى الله عليه وسلم بلقب 'الأمين'.",
-            "مكانة الأم العظيمة في الإسلام تتجلى في مقولة 'الجنة تحت أقدام الأمهات'.",
-            "أركان الإيمان ستة وأركان الإسلام خمسة.",
-            "شريعة الأضحية تعود إلى قصة ابتلاء نبي الله إبراهيم بذبح ابنه إسماعيل.",
-            "فريضة الحج تؤدى حصرياً في أيام معدودات من شهر ذي الحجة.",
+            "لمّا سأل رجل عن أحق الناس بحسن صحبته قال له النبي صلى الله عليه وسلم «أمك» ثلاث مرات، ثم قال «أبوك» (البخاري ومسلم).",
+            "أركان الإسلام خمسة وأركان الإيمان ستة.",
+            "تذكّرنا الأضحية باستعداد إبراهيم عليه السلام لذبح ابنه امتثالاً لأمر الله، وبفداء الله له بذبح عظيم (الصافات 102–107).",
+            "تؤدى مناسك الحج (الوقوف بعرفة والرمي والنحر وطواف الإفاضة) في أيام محددة من شهر ذي الحجة.",
             "شهر رمضان هو الشهر الذي أُنزل فيه القرآن وفُرض فيه الصيام.",
-            "الزكاة هي ركن مالي عظيم يهدف إلى دعم المحتاجين وتحقيق التكافل.",
+            "الزكاة ركن من أركان الإسلام الخمسة وعبادة مالية، وكثيراً ما يقرنها القرآن بالصلاة.",
             "النطق بالشهادتين هو الركن الأساسي الأول الذي يبنى عليه الإسلام.",
-            "صلاة الجمعة هي فريضة أسبوعية جماعية ذات مكانة عظيمة.",
-            "ليلة الإسراء والمعراج هي الليلة المباركة التي فرضت فيها الصلوات الخمس.",
-            "ليلة البراءة (نصف شعبان) هي ليلة مباركة تسبق شهر رمضان وتكثر فيها المغفرة.",
-            "ذكرى المولد النبوي الشريف تحيي ذكرى مولد خاتم الأنبياء.",
-            "ليلة الرغائب تمثل بداية الأشهر الثلاثة المباركة في التقويم الإسلامي.",
-            "طلب العلم فريضة على كل مسلم ومسلمة.",
+            "صلاة الجمعة صلاة أسبوعية جماعية فرض على الرجال الذين توافرت فيهم شروطها.",
+            "تُحيا ليلة المعراج في ليلة السابع والعشرين من رجب، وفيها فُرضت الصلوات الخمس.",
+            "ليلة البراءة هي ليلة النصف من شعبان، تُحيا بالتوبة وطلب المغفرة قبل رمضان.",
+            "ليلة المولد النبوي هي ليلة الثاني عشر من ربيع الأول، تُحيا ذكرى لمولد النبي صلى الله عليه وسلم.",
+            "تصادف ليلة الرغائب أول ليلة جمعة من رجب، وتُعدّ بداية الأشهر الثلاثة.",
+            "يسأل القرآن الكريم: «هل يستوي الذين يعلمون والذين لا يعلمون؟» (الزمر 9).",
             "معركة أحد علمت المسلمين أهمية طاعة الأوامر عندما ترك الرماة مواقعهم.",
-            "معركة بدر الكبرى هي أول نصر عسكري وسياسي حاسم للإسلام.",
+            "غزوة بدر في السنة الثانية للهجرة هي أول معركة كبرى بين المسلمين ومشركي مكة.",
             "معركة الخندق تميزت بحفر خندق واسع حول المدينة لحمايتها من الأحزاب.",
-            "خطبة الوداع هي الوصية الكبرى الجامعة التي ألقاها النبي صلى الله عليه وسلم قبل وفاته.",
+            "ألقى النبي صلى الله عليه وسلم خطبة الوداع في عرفة أثناء حجة الوداع في السنة العاشرة للهجرة.",
             "أهل الصفة هم فقراء الصحابة الذين كرّسوا حياتهم للعلم في المسجد النبوي.",
             "السعي هو الهرولة المشروعة بين الصفا والمروة أثناء الحج والعمرة.",
-            "الحجر الأسود هو حجر مبارك موضوع في ركن الكعبة ويُعتقد أنه من الجنة.",
-            "التيمم هو طهارة ترابية بديلة للوضوء أو الغسل عند عدم وجود الماء.",
-            "الصلاة تعتبر عماد الدين وركنه الأمتن بعد الشهادتين."
+            "الحجر الأسود موضوع في ركن الكعبة، وفي رواية حديثية أنه نزل من الجنة (الترمذي).",
+            "التيمم طهارة بالتراب الطاهر عند عدم وجود الماء أو تعذر استعماله.",
+            "تُوصف الصلاة في كتب الحديث بأنها عماد الدين (الترمذي)."
         ]
     };
 
@@ -1597,16 +1611,30 @@
     // Tek parça yazılan şıklar (ör. "7") her dilde aynı gösterilir.
     // Tüm bilgiler Diyanet / MEB / ilmihal ve siyer kaynaklarıyla doğrulanmış temel bilgilerdir.
     // ============================================================
-    const QUIZ_LEN = 10; // Her turda sorulan soru sayısı
+    const QUIZ_LEN_OPTIONS = [5, 10, 15, 20]; // Seçilebilir soru sayıları
+    const QUIZ_LEN_DEFAULT = 10;
+    // Düello: soru sayısı oda kodunun ilk hanesinde taşınır (1=5, 2=10, 3=15, 4=20) — Firebase'e yeni alan yazılmaz
+    const QUIZ_LEN_DIGIT = { 5: 1, 10: 2, 15: 3, 20: 4 };
+    function lenFromCode(code) {
+        const map = { 1: 5, 2: 10, 3: 15, 4: 20 };
+        return map[parseInt(String(code).charAt(0), 10)] || QUIZ_LEN_DEFAULT;
+    }
+    function readLen(key) {
+        try {
+            const v = parseInt(localStorage.getItem(key), 10);
+            return QUIZ_LEN_OPTIONS.indexOf(v) !== -1 ? v : QUIZ_LEN_DEFAULT;
+        } catch (e) { return QUIZ_LEN_DEFAULT; }
+    }
+    function saveLen(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
     function Q(q, o) {
         const sp = s => { const p = s.split('|'); return p.length === 1 ? [p[0], p[0], p[0]] : p; };
         return { q: sp(q), o: o.map(sp) };
     }
     const QUIZ_BANK = [
         // --- İbadet ve Fıkıh ---
-        Q("Abdestin farzı kaç tanedir?|How many farz (obligatory) acts does wudu (ablution) have?|كم عدد فرائض الوضوء؟", ["4","3","5","6"]),
+        Q("Hanefî mezhebine göre abdestin farzı kaç tanedir?|According to the Hanafi school, how many farz (obligatory) acts does wudu (ablution) have?|كم عدد فرائض الوضوء عند الحنفية؟", ["4","3","5","6"]),
         Q("Hanefî mezhebine göre guslün (boy abdesti) farzı kaç tanedir?|According to the Hanafi school, how many farz acts does ghusl have?|كم عدد فرائض الغسل عند الحنفية؟", ["3","2","4","5"]),
-        Q("Namazın farzları toplam kaç tanedir (şartları ve rükünleri birlikte)?|How many farz elements does prayer have in total (conditions and pillars together)?|كم عدد فرائض الصلاة في المجموع (الشروط والأركان معاً)؟", ["12","6","5","17"]),
+        Q("Hanefî mezhebine göre namazın farzları toplam kaç tanedir (şartları ve rükünleri birlikte)?|According to the Hanafi school, how many farz elements does prayer have in total (conditions and pillars together)?|كم عدد فرائض الصلاة في المجموع عند الحنفية (الشروط والأركان معاً)؟", ["12","6","5","17"]),
         Q("Günde kılınan beş vakit farz namazın toplam rekât sayısı kaçtır?|What is the total number of rak'ahs in the five daily farz prayers?|ما مجموع ركعات الصلوات الخمس المفروضة في اليوم؟", ["17","15","20","10"]),
         Q("Akşam namazının farzı kaç rekâttır?|How many rak'ahs is the farz of the Maghrib prayer?|كم ركعة فرض صلاة المغرب؟", ["3","2","4","5"]),
         Q("Sabah namazının farzı kaç rekâttır?|How many rak'ahs is the farz of the Fajr prayer?|كم ركعة فرض صلاة الفجر؟", ["2","4","3","1"]),
@@ -1621,7 +1649,7 @@
         Q("Hicri takvimin ilk ayı hangisidir?|Which is the first month of the Hijri calendar?|ما هو أول شهر في التقويم الهجري؟", ["Muharrem|Muharram|محرم","Recep|Rajab|رجب","Ramazan|Ramadan|رمضان","Zilhicce|Dhul-Hijjah|ذو الحجة"]),
         Q("Zilkade, hicri takvimin kaçıncı ayıdır?|Dhul-Qa'dah is which month of the Hijri calendar?|ذو القعدة هو الشهر كم في التقويم الهجري؟", ["11","10","9","12"]),
         Q("Ramazan, hicri takvimin kaçıncı ayıdır?|Ramadan is which month of the Hijri calendar?|رمضان هو الشهر كم في التقويم الهجري؟", ["9","8","10","7"]),
-        Q("Hac ayları; Şevval ve Zilkade'nin tamamı ile Zilhicce'nin ilk kaç günüdür?|The Hajj months are all of Shawwal and Dhul-Qa'dah plus the first how many days of Dhul-Hijjah?|أشهر الحج هي شوال وذو القعدة كاملين وكم يوماً من ذي الحجة؟", ["10","7","9","15"]),
+        Q("Hanefî mezhebine göre hac ayları; Şevval ve Zilkade'nin tamamı ile Zilhicce'nin ilk kaç günüdür?|According to the Hanafi school, the Hajj months are all of Shawwal and Dhul-Qa'dah plus the first how many days of Dhul-Hijjah?|أشهر الحج عند الحنفية هي شوال وذو القعدة كاملين وكم يوماً من ذي الحجة؟", ["10","7","9","15"]),
         // --- Kur'an-ı Kerim ---
         Q("Kur'an-ı Kerim'de kaç sure vardır?|How many surahs are there in the Quran?|كم عدد سور القرآن الكريم؟", ["114","99","124","30"]),
         Q("Kur'an-ı Kerim'in ilk suresi hangisidir?|Which is the first surah of the Quran?|ما هي أول سورة في القرآن الكريم؟", ["Fâtiha|Al-Fatihah|الفاتحة","Bakara|Al-Baqarah|البقرة","İhlâs|Al-Ikhlas|الإخلاص","Nâs|An-Nas|الناس"]),
@@ -1669,7 +1697,36 @@
         Q("Hendek Savaşı hicretin kaçıncı yılında yapılmıştır?|In which year after the Hijrah was the Battle of the Trench fought?|في أي سنة هجرية وقعت غزوة الخندق؟", ["5","3","2","8"]),
         Q("Mekke'nin fethi hicretin kaçıncı yılında gerçekleşmiştir?|In which year after the Hijrah did the Conquest of Mecca take place?|في أي سنة هجرية كان فتح مكة؟", ["8","5","6","10"]),
         Q("Hz. Hamza hangi savaşta şehit olmuştur?|In which battle was Hamza martyred?|في أي معركة استُشهد حمزة رضي الله عنه؟", ["Uhud|Uhud|أحد","Bedir|Badr|بدر","Hendek|The Trench|الخندق","Mûte|Mu'tah|مؤتة"]),
-        Q("Hendek Savaşı'nda şehrin etrafına hendek kazılmasını kim önermiştir?|Who suggested digging the trench around the city in the Battle of the Trench?|من اقترح حفر الخندق حول المدينة في غزوة الخندق؟", ["Selmân-ı Fârisî|Salman al-Farisi|سلمان الفارسي","Bilâl-i Habeşî|Bilal al-Habashi|بلال الحبشي","Hz. Ebûbekir|Abu Bakr|أبو بكر","Hz. Ömer|Umar|عمر"])
+        Q("Hendek Savaşı'nda şehrin etrafına hendek kazılmasını kim önermiştir?|Who suggested digging the trench around the city in the Battle of the Trench?|من اقترح حفر الخندق حول المدينة في غزوة الخندق؟", ["Selmân-ı Fârisî|Salman al-Farisi|سلمان الفارسي","Bilâl-i Habeşî|Bilal al-Habashi|بلال الحبشي","Hz. Ebûbekir|Abu Bakr|أبو بكر","Hz. Ömer|Umar|عمر"]),
+        // --- Eklenen sorular (Diyanet / TDV İslâm Ansiklopedisi düzeyinde temel bilgiler) ---
+        Q("İkindi namazının farzı kaç rekâttır?|How many rak'ahs is the farz of the Asr prayer?|كم ركعة فرض صلاة العصر؟", ["4","2","3","5"]),
+        Q("Yatsı namazının farzı kaç rekâttır?|How many rak'ahs is the farz of the Isha prayer?|كم ركعة فرض صلاة العشاء؟", ["4","2","3","5"]),
+        Q("Bayram namazı kaç rekâttır?|How many rak'ahs is the Eid prayer?|كم ركعة صلاة العيد؟", ["2","4","3","1"]),
+        Q("Cenaze namazında kaç tekbir getirilir?|How many takbirs are said in the funeral prayer?|كم عدد التكبيرات في صلاة الجنازة؟", ["4","2","3","5"]),
+        Q("Kurban Bayramı, Zilhicce'nin kaçıncı günü başlar?|On which day of Dhul-Hijjah does Eid al-Adha begin?|في أي يوم من ذي الحجة يبدأ عيد الأضحى؟", ["10","9","8","12"]),
+        Q("Ramazan Bayramı hangi ayın başında kutlanır?|At the beginning of which month is Eid al-Fitr celebrated?|في مطلع أي شهر يُحتفل بعيد الفطر؟", ["Şevval|Shawwal|شوال","Ramazan|Ramadan|رمضان","Zilhicce|Dhul-Hijjah|ذو الحجة","Şaban|Sha'ban|شعبان"]),
+        Q("Oruç hangi vakitler arasında tutulur?|Between which times is the fast kept?|بين أي وقتين يُصام؟", ["İmsak vaktinden akşam (güneşin batışı) vaktine kadar|From dawn (imsak) until sunset (Maghrib)|من الفجر (الإمساك) حتى غروب الشمس (المغرب)","Öğleden akşama kadar|From noon until sunset|من الظهر حتى الغروب","Güneşin doğuşundan batışına kadar|From sunrise until sunset|من شروق الشمس حتى غروبها","Yatsıdan sabaha kadar|From Isha until dawn|من العشاء حتى الفجر"]),
+        Q("Teyemmüm hangi durumda yapılır?|When is tayammum performed?|متى يُؤدّى التيمم؟", ["Su bulunmadığında veya kullanılamadığında|When water cannot be found or used|عند عدم وجود الماء أو تعذر استعماله","Her namazdan önce|Before every prayer|قبل كل صلاة","Yalnızca yolculukta|Only while travelling|فقط أثناء السفر","Yalnızca hasta olunca|Only when ill|فقط عند المرض"]),
+        Q("Kâbe hangi şehirdedir?|In which city is the Kaaba?|في أي مدينة تقع الكعبة؟", ["Mekke|Mecca|مكة المكرمة","Medine|Medina|المدينة المنورة","Kudüs|Jerusalem|القدس","Taif|Ta'if|الطائف"]),
+        Q("Esmâü'l-Hüsnâ kaç isimden oluşur?|How many names make up the Asma al-Husna?|من كم اسماً تتكون الأسماء الحسنى؟", ["99","40","101","114"]),
+        Q("Kur'an-ı Kerim'in en uzun âyeti hangisidir?|Which is the longest verse of the Quran?|ما هي أطول آية في القرآن الكريم؟", ["Bakara, 282. âyet (Müdâyene / borçlanma âyeti)|Al-Baqarah, verse 282 (the verse of debt)|البقرة، الآية 282 (آية الدَّين)","Bakara, 255. âyet (Âyetü'l-Kürsî)|Al-Baqarah, verse 255 (Ayat al-Kursi)|البقرة، الآية 255 (آية الكرسي)","Bakara, 286. âyet|Al-Baqarah, verse 286|البقرة، الآية 286","Nisâ, 176. âyet|An-Nisa, verse 176|النساء، الآية 176"]),
+        Q("İhlâs Suresi kaç âyettir?|How many verses does Surah Al-Ikhlas have?|كم عدد آيات سورة الإخلاص؟", ["4","3","5","6"]),
+        Q("Kur'an-ı Kerim'de besmele ile başlamayan sure hangisidir?|Which surah does not begin with the Basmalah?|أي سورة لا تبدأ بالبسملة؟", ["Tevbe|At-Tawbah|التوبة","Fâtiha|Al-Fatihah|الفاتحة","Yâsîn|Ya-Sin|يس","Nâs|An-Nas|الناس"]),
+        Q("Ashâb-ı Kehf (Mağara Arkadaşları) kıssası hangi surede anlatılır?|In which surah is the story of the Companions of the Cave told?|في أي سورة تُروى قصة أصحاب الكهف؟", ["Kehf|Al-Kahf|الكهف","Yûsuf|Yusuf|يوسف","Meryem|Maryam|مريم","Tâhâ|Ta-Ha|طه"]),
+        Q("Hz. Süleyman ile karıncanın konuşması hangi surede anlatılır?|In which surah is the conversation between Sulayman and the ant told?|في أي سورة ورد حديث سليمان عليه السلام مع النملة؟", ["Neml|An-Naml|النمل","Nahl|An-Nahl|النحل","Kehf|Al-Kahf|الكهف","Fîl|Al-Fil|الفيل"]),
+        Q("Kadir Gecesi hangi surede anlatılır?|In which surah is the Night of Qadr described?|في أي سورة ورد ذكر ليلة القدر؟", ["Kadir|Al-Qadr|القدر","Duhâ|Ad-Duha|الضحى","Alak|Al-Alaq|العلق","Kevser|Al-Kawthar|الكوثر"]),
+        Q("Kur'an-ı Kerim'e göre Hz. Nûh'un gemisi hangi dağın üzerine oturmuştur?|According to the Quran, on which mountain did Prophet Nuh's ark come to rest?|وفق القرآن الكريم على أي جبل استقرت سفينة نوح عليه السلام؟", ["Cûdî|Al-Judi|الجودي","Uhud|Uhud|أحد","Nûr|Nur|النور","Tûr|Tur|الطور"]),
+        Q("Zebur hangi peygambere verilmiştir?|To which prophet was the Zabur (Psalms) given?|لأي نبي أُنزل الزبور؟", ["Hz. Dâvûd|Dawud (David)|داود","Hz. Mûsâ|Musa (Moses)|موسى","Hz. Îsâ|Isa (Jesus)|عيسى","Hz. Süleyman|Sulayman (Solomon)|سليمان"]),
+        Q("Hicret hangi miladî yılda gerçekleşmiştir?|In which Gregorian year did the Hijrah take place?|في أي عام ميلادي وقعت الهجرة؟", ["622","610","632","570"]),
+        Q("Peygamberimiz hangi şehirde vefat etmiştir?|In which city did the Prophet pass away?|في أي مدينة توفي النبي صلى الله عليه وسلم؟", ["Medine|Medina|المدينة المنورة","Mekke|Mecca|مكة المكرمة","Taif|Ta'if|الطائف","Kudüs|Jerusalem|القدس"]),
+        Q("Peygamberimiz hangi kabileye mensuptur?|To which tribe did the Prophet belong?|إلى أي قبيلة ينتمي النبي صلى الله عليه وسلم؟", ["Kureyş|Quraysh|قريش","Evs|Aws|الأوس","Hazrec|Khazraj|الخزرج","Gatafan|Ghatafan|غطفان"]),
+        Q("Peygamberimizin kızlarından Hz. Ali ile evlenen kimdir?|Which daughter of the Prophet married Ali?|أي بنات النبي صلى الله عليه وسلم تزوجت علياً رضي الله عنه؟", ["Hz. Fâtıma|Fatimah|فاطمة","Hz. Zeynep|Zaynab|زينب","Hz. Rukiyye|Ruqayyah|رقية","Hz. Ümmü Gülsüm|Umm Kulthum|أم كلثوم"]),
+        Q("Peygamberimizden sonra ilk halife kimdir?|Who was the first caliph after the Prophet?|من هو أول خليفة بعد النبي صلى الله عليه وسلم؟", ["Hz. Ebû Bekir|Abu Bakr|أبو بكر","Hz. Ömer|Umar|عمر","Hz. Osman|Uthman|عثمان","Hz. Ali|Ali|علي"]),
+        Q("Hz. Ömer'in lakabı nedir?|What was Umar's epithet?|ما لقب عمر رضي الله عنه؟", ["Fârûk|Al-Faruq|الفاروق","Sıddîk|As-Siddiq|الصدّيق","Zinnûreyn|Dhun-Nurayn|ذو النورين","Esedullah|Asadullah|أسد الله"]),
+        Q("İsrâ yolculuğu hangi iki mescit arasında gerçekleşmiştir?|Between which two mosques did the Isra journey take place?|بين أي مسجدين كانت رحلة الإسراء؟", ["Mescid-i Haram ile Mescid-i Aksâ|Al-Masjid al-Haram and Al-Masjid al-Aqsa|المسجد الحرام والمسجد الأقصى","Mescid-i Nebevî ile Mescid-i Aksâ|Al-Masjid an-Nabawi and Al-Masjid al-Aqsa|المسجد النبوي والمسجد الأقصى","Kuba Mescidi ile Mescid-i Haram|Quba Mosque and Al-Masjid al-Haram|مسجد قباء والمسجد الحرام","Mescid-i Nebevî ile Mescid-i Haram|Al-Masjid an-Nabawi and Al-Masjid al-Haram|المسجد النبوي والمسجد الحرام"]),
+        Q("Bedir Savaşı hicretin kaçıncı yılında yapılmıştır?|In which year after the Hijrah was the Battle of Badr fought?|في أي سنة هجرية وقعت غزوة بدر؟", ["2","1","3","5"]),
+        Q("Hudeybiye Antlaşması hicretin kaçıncı yılında yapılmıştır?|In which year after the Hijrah was the Treaty of Hudaybiyyah concluded?|في أي سنة هجرية عُقد صلح الحديبية؟", ["6","5","7","8"]),
+        Q("Veda Haccı hicretin kaçıncı yılında yapılmıştır?|In which year after the Hijrah was the Farewell Pilgrimage performed?|في أي سنة هجرية كانت حجة الوداع؟", ["10","8","9","6"])
     ];
 
     // --- Tohumlu (seeded) rastgelelik: Düello'da iki oyuncuya da aynı sorular ve şık sırası gelsin ---
@@ -1698,8 +1755,9 @@
         return a;
     }
     // Bir tur oluştur: havuzdan QUIZ_LEN soru seç, her sorunun şık sırasını karıştır
-    function buildSession(rnd) {
-        return shuffled(QUIZ_BANK.map((_, i) => i), rnd).slice(0, QUIZ_LEN).map(bi => ({
+    function buildSession(rnd, n) {
+        n = Math.min(n || QUIZ_LEN_DEFAULT, QUIZ_BANK.length);
+        return shuffled(QUIZ_BANK.map((_, i) => i), rnd).slice(0, n).map(bi => ({
             bi: bi,
             perm: shuffled([0, 1, 2, 3], rnd)
         }));
@@ -1716,13 +1774,15 @@
             };
         });
     }
-    let soloSession = buildSession(Math.random);
+    let soloLen = readLen('quiz_len_v1');
+    let duelLenChoice = readLen('duel_len_v1');
+    let soloSession = buildSession(Math.random, soloLen);
     let duelSessionCache = { code: null, session: null };
     function soloList() { return renderSession(soloSession); }
     function duelList() {
         if (!activeRoomCode) return soloList();
         if (duelSessionCache.code !== activeRoomCode) {
-            duelSessionCache = { code: activeRoomCode, session: buildSession(mulberry32(seedFromString('ayet-' + activeRoomCode))) };
+            duelSessionCache = { code: activeRoomCode, session: buildSession(mulberry32(seedFromString('ayet-' + activeRoomCode)), lenFromCode(activeRoomCode)) };
         }
         return renderSession(duelSessionCache.session);
     }
@@ -1874,12 +1934,61 @@
         });
         
         loadSoloQuestion();
+        renderLenChips();
         loadRandomInfo(); // Dil değiştiğinde de rastgele bilgiyi yeni dile göre güncelle
         if (window.renderBesBes) window.renderBesBes();
         applyAssistantI18n();
 
         if (lastFetchedData) {
             updateDateUI(lastFetchedData);
+        }
+    }
+
+
+    // ===== Soru sayısı seçici (tek kişilik + düello) =====
+    function lenText(tr, en, ar) { return currentLang === 'ar' ? ar : (currentLang === 'en' ? en : tr); }
+    function soloRoundInProgress() {
+        return (soloCorrectCount + soloWrongCount) > 0 && currentQuestionIndex < soloSession.length;
+    }
+    function renderLenChips() {
+        const sl = document.getElementById('solo-len-label');
+        const dl = document.getElementById('duel-len-label');
+        if (sl) sl.innerText = lenText('Soru sayısı:', 'Questions:', 'عدد الأسئلة:');
+        if (dl) dl.innerText = lenText('Soru sayısı:', 'Questions:', 'عدد الأسئلة:');
+        [['solo-len-chips', soloLen, 'solo'], ['duel-len-chips', duelLenChoice, 'duel']].forEach(function (cfg) {
+            const box = document.getElementById(cfg[0]);
+            if (!box) return;
+            box.innerHTML = '';
+            QUIZ_LEN_OPTIONS.forEach(function (n) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'mode-tab-btn len-chip' + (n === cfg[1] ? ' active' : '');
+                b.textContent = n;
+                b.onclick = function () { chooseLen(cfg[2], n); };
+                box.appendChild(b);
+            });
+        });
+    }
+    function chooseLen(mode, n) {
+        if (mode === 'duel') {
+            duelLenChoice = n;
+            saveLen('duel_len_v1', n);
+            renderLenChips();
+            return;
+        }
+        const wasInProgress = soloRoundInProgress();
+        soloLen = n;
+        saveLen('quiz_len_v1', n);
+        renderLenChips();
+        const hint = document.getElementById('solo-len-hint');
+        if (wasInProgress) {
+            if (hint) {
+                hint.innerText = lenText('Yeni sayı, bu tur bitince geçerli olur.', 'The new number applies when this round ends.', 'يسري العدد الجديد عند انتهاء هذه الجولة.');
+                hint.style.display = 'block';
+            }
+        } else {
+            if (hint) hint.style.display = 'none';
+            restartSoloQuiz();
         }
     }
 
@@ -1965,17 +2074,20 @@
 
         scoresText.innerHTML = `${correctStr}: <b style="color: #10b981;">${soloCorrectCount}</b><br>${wrongStr}: <b style="color: #ef4444;">${soloWrongCount}</b>`;
 
-        if (soloCorrectCount >= 8) {
-            announcement.innerText = currentLang === 'ar' ? "🏆 أداء رائع!" : "🏆 Harika performans! İslam kültürü bilgin oldukça iyi.";
-        } else if (soloCorrectCount >= 5) {
-            announcement.innerText = currentLang === 'ar' ? "👍 ليس سيئاً، يمكن أن تكون أفضل." : "👍 Fena değil, biraz daha pratikle mükemmel olabilirsin.";
+        const total = soloSession.length || 1;
+        const ratio = soloCorrectCount / total;
+        if (ratio >= 0.8) {
+            announcement.innerText = currentLang === 'ar' ? "🏆 أداء رائع!" : (currentLang === 'en' ? "🏆 Great performance! Your knowledge of Islamic culture is quite good." : "🏆 Harika performans! İslam kültürü bilgin oldukça iyi.");
+        } else if (ratio >= 0.5) {
+            announcement.innerText = currentLang === 'ar' ? "👍 ليس سيئاً، يمكن أن تكون أفضل." : (currentLang === 'en' ? "👍 Not bad, a little more practice and you'll be perfect." : "👍 Fena değil, biraz daha pratikle mükemmel olabilirsin.");
         } else {
-            announcement.innerText = currentLang === 'ar' ? "📖 يمكنك تصفح المزيد من المحتوى لتحسين نفسك." : "📖 Kendini geliştirmek için Ayetin Vakti içeriklerine göz atabilirsin.";
+            announcement.innerText = currentLang === 'ar' ? "📖 يمكنك تصفح المزيد من المحتوى لتحسين نفسك." : (currentLang === 'en' ? "📖 Browse the Ayetin Vakti content to improve yourself." : "📖 Kendini geliştirmek için Ayetin Vakti içeriklerine göz atabilirsin.");
         }
     }
 
     function restartSoloQuiz() {
-        soloSession = buildSession(Math.random);
+        const _h = document.getElementById('solo-len-hint'); if (_h) _h.style.display = 'none';
+        soloSession = buildSession(Math.random, soloLen);
         currentQuestionIndex = 0;
         soloCorrectCount = 0;
         soloWrongCount = 0;
@@ -1997,7 +2109,7 @@
         if (activeRoomRef) activeRoomRef.off();
         if (connectionRef) connectionRef.off();
 
-        const candidateCode = Math.floor(1000 + Math.random() * 9000).toString();
+        const candidateCode = String(QUIZ_LEN_DIGIT[duelLenChoice] * 1000 + Math.floor(Math.random() * 1000));
         const candidateRef = rdb.ref('rooms/' + candidateCode);
 
         candidateRef.once('value').then(snap => {
