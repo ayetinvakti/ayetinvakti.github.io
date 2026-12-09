@@ -97,6 +97,18 @@
                     d.style.setProperty('--border-color', bgIsLight ? 'rgba(15,23,42,0.18)' : 'rgba(248,250,252,0.22)');
                 }
             }
+            // Özel palet varsa alıntı kartları kişinin kendi renklerinden türetilsin (varsayılan temada sabit renkler kalır)
+            if (a || b) {
+                d.classList.add('custom-palette');
+                const am = /^#([0-9a-f]{6})$/i.exec((a || '').trim());
+                if (am) {
+                    const n = parseInt(am[1], 16);
+                    const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+                    const AL = 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+                    // Açık bir vurgu rengiyle beyaz yazı okunmaz hâle gelmesin: rengi koyuya doğru ağırlıklandır
+                    if (AL > 0.30) d.style.setProperty('--qc-s', '0.62');
+                }
+            }
             // Safari üst/alt çubuğu sayfa zemin rengine uysun
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', b || (isLight ? '#f8fafc' : '#0f172a'));
@@ -445,6 +457,12 @@
         .card-navy    { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
         .card-desert  { background: linear-gradient(135deg, #936d55 0%, #c19b77 100%); }
         .card-crimson { background: linear-gradient(135deg, #591b1b 0%, #9a3232 100%); }
+
+        /* Özel renk paleti seçilmişse: dört kart da kişinin vurgu renginin tonlarından oluşur */
+        html.custom-palette .card-emerald { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) calc(45% * var(--qc-s, 1)), #0b1220) 0%, color-mix(in srgb, var(--accent-color) calc(100% * var(--qc-s, 1)), #0b1220) 100%); }
+        html.custom-palette .card-navy    { background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) calc(22% * var(--qc-s, 1)), #0b1220) 0%, color-mix(in srgb, var(--accent-color) calc(60% * var(--qc-s, 1)), #0b1220) 100%); }
+        html.custom-palette .card-desert  { background: linear-gradient(200deg, color-mix(in srgb, var(--accent-color) calc(70% * var(--qc-s, 1)), #0b1220) 0%, color-mix(in srgb, var(--accent-color) calc(92% * var(--qc-s, 1)), #0b1220) 100%); }
+        html.custom-palette .card-crimson { background: linear-gradient(315deg, color-mix(in srgb, var(--accent-color) calc(32% * var(--qc-s, 1)), #0b1220) 0%, color-mix(in srgb, var(--accent-color) calc(78% * var(--qc-s, 1)), #0b1220) 100%); }
 
         .quote-card::before {
             content: '';
