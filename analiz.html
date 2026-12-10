@@ -56,11 +56,29 @@
     <div id="out"><div class="msg">Yükleniyor…</div></div>
     <div class="note" id="note"></div>
 </div>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-check-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
 <script>
 (function () {
-    var URL = 'https://ayetinvakti-3eb7f-default-rtdb.firebaseio.com/stats.json';
+    var URL = ''; // (artık SDK + App Check ile okunuyor)
     var NAMES = { 'ana-sayfa': 'Ana sayfa', '5-5-namaz': '5-5 Namaz', 'namaz-ogretmeni': 'Namaz Öğretmeni', 'zikirmatik': 'Zikirmatik', 'gunun-ayeti': 'Günün Ayeti', 'ayarlar': 'Ayarlar', 'kuran-oku': 'Kur\'an-ı Kerim', 'namaz-vakitleri': 'Namaz Vakitleri', 'kible-pusulasi': 'Kıble Pusulası', 'islami-tabu': 'İslami Tabu', 'ayet-asistan': 'Ayet Asistan', 'dini-gunler': 'Dini Günler', 'yakindaki-camiler': 'Yakındaki Camiler', 'zekat-hesaplama': 'Zekat Hesaplama', 'ramazan-ozel-imsakiye': 'Ramazan İmsakiyesi', 'haftanin-hutbesi': 'Haftanın Hutbesi', 'gunluk-dualar': 'Günlük Dualar', 'siyer-i-nebi': 'Siyer-i Nebi', 'ilmihal': 'İlmihal', 'kaza-namazi': 'Kaza Namazı', 'esma': 'Esmaül Hüsna', 'diger': 'Diğer' };
     var LANG = { tr: 'Türkçe', en: 'İngilizce', ar: 'Arapça' }, MODE = { standalone: 'Uygulama (ana ekran)', browser: 'Tarayıcı' }, OS = { ios: 'iPhone / iPad', android: 'Android', other: 'Diğer' };
+    var CFG = {
+        apiKey: 'AIzaSyCIsUcRHMcSxKPsWm9pSB5ErTeJM4D6R6Y',
+        authDomain: 'ayetinvakti-3eb7f.firebaseapp.com',
+        databaseURL: 'https://ayetinvakti-3eb7f-default-rtdb.firebaseio.com',
+        projectId: 'ayetinvakti-3eb7f',
+        appId: '1:82274501389:web:d1fe62be335b523afee644'
+    };
+    var AC_KEY = '6Le92EAuAAAAAJLgpXTXAX0TPiONBJqS-uoPuoNi';
+    var db = null, initErr = '';
+    try {
+        var app = null;
+        try { app = firebase.app('av-analiz'); } catch (e) { app = firebase.initializeApp(CFG, 'av-analiz'); }
+        firebase.appCheck(app).activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(AC_KEY), true);
+        db = app.database();
+    } catch (e) { initErr = String((e && e.message) || e); }
     var nf = new Intl.NumberFormat('tr-TR');
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -117,16 +135,23 @@
         }
         h += dist('Uygulama mı, tarayıcı mı? (30 gün)', mode30, MODE) + dist('Cihaz (30 gün)', os30, OS) + dist('Dil (30 gün)', lang30, LANG);
         out.innerHTML = h;
-        document.getElementById('note').innerHTML = 'Sayılar anonim ve toplu; kişi bilgisi tutulmaz. "Ziyaretçi" bir cihazın günde bir kez sayılmasıdır; aynı kişi hem tarayıcıdan hem uygulamadan girerse 2, tarayıcı verisini silerse yeniden sayılır. "Açılış" çık-gir yapınca artar.<br>Panel sürümü 4 • Son güncelleme: ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('note').innerHTML = 'Sayılar anonim ve toplu; kişi bilgisi tutulmaz. "Ziyaretçi" bir cihazın günde bir kez sayılmasıdır; aynı kişi hem tarayıcıdan hem uygulamadan girerse 2, tarayıcı verisini silerse yeniden sayılır. "Açılış" çık-gir yapınca artar.<br>Panel sürümü 5 • Son güncelleme: ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     }
 
     function load() {
         var out = document.getElementById('out');
-        fetch(URL, { cache: 'no-store' }).then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            return r.json();
-        }).then(render).catch(function () {
-            out.innerHTML = '<div class="msg">Veri alınamadı.<br>İnternetini ve Firebase kurallarında "stats" bölümünün yayında olduğunu kontrol et.</div>';
+        function fail(why) {
+            out.innerHTML = '<div class="msg">Veri alınamadı.<br>İnternetini kontrol et; sorun sürerse aşağıdaki kodu bana gönder.<br><small style="opacity:.7">' + esc(why) + '</small></div>';
+        }
+        if (!db) { fail('init: ' + initErr); return; }
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; fail('zaman aşımı (App Check belirteci alınamadı olabilir)'); } }, 15000);
+        db.ref('stats').once('value').then(function (snap) {
+            if (done) return; done = true; clearTimeout(timer);
+            render(snap.val());
+        }).catch(function (e) {
+            if (done) return; done = true; clearTimeout(timer);
+            fail((e && (e.code || e.message)) || 'bilinmeyen hata');
         });
     }
     document.getElementById('refresh').onclick = load;
