@@ -355,7 +355,7 @@
         .city-select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin: 12px 0; font-size: 0.9rem; }
         .modal-save-btn { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 600; cursor: pointer; }
 
-        .footer { text-align: center; padding: 16px; font-size: 0.8rem; color: var(--text-muted); }
+        .footer { text-align: center; padding: 16px 16px calc(168px + env(safe-area-inset-bottom, 0px)); font-size: 0.8rem; color: var(--text-muted); } /* alt boşluk: yüzen butonların (hızlı erişim + sohbet) altta yazıyı örtmemesi için */
         html.light-mode .drawer-item { background: rgba(0,0,0,0.01); }
 
         /* --- Yüzen butonlar (sohbet + hızlı erişim): tema yüzeyine ve vurgu rengine uyar --- */
