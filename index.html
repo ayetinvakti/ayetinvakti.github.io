@@ -259,6 +259,14 @@
             color: var(--text-muted);
             margin-bottom: 2px;
         }
+        .kerahat-note {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+            opacity: 0.85;
+        }
+
         .kerahat-timer {
             font-size: 1.1rem;
             font-weight: 700;
@@ -1005,6 +1013,7 @@
         <div class="kerahat-box">
             <div class="kerahat-title" id="kerahat-title-text">Gelecek Kerahate Kalan</div>
             <div class="kerahat-timer" id="kerahat-timer">--:--</div>
+            <div class="kerahat-note" data-i18n="kerahat_note">Süreler Diyanet'e göre yaklaşıktır.</div>
         </div>
 
         <div class="times-grid" id="times-grid">
@@ -1499,6 +1508,7 @@
             quiz_title: "📝 İslam Dini ve Kültürü Bilgi Testi",
             quiz_next: "Sonraki Soru",
             time_imsak: "İmsak",
+            kerahat_note: "Süreler Diyanet'e göre yaklaşıktır (doğuştan sonra 40–50 dk, öğleden önce yaklaşık 10 dk, batıştan önce 40–50 dk); burada 45 / 10 / 45 dk esas alınır.",
             time_sunrise: "Güneş",
             time_dhuhr: "Öğle",
             time_asr: "İkindi",
@@ -1542,6 +1552,7 @@
             quiz_title: "📝 Islamic Religion & Culture Quiz",
             quiz_next: "Next Question",
             time_imsak: "Fajr",
+            kerahat_note: "Durations are approximate, per Diyanet (40–50 min after sunrise, about 10 min before Dhuhr, 40–50 min before sunset); this page uses 45 / 10 / 45 min.",
             time_sunrise: "Sunrise",
             time_dhuhr: "Dhuhr",
             time_asr: "Asr",
@@ -1585,6 +1596,7 @@
             quiz_title: "📝 اختبار الثقافة الإسلامية",
             quiz_next: "السؤال التالي",
             time_imsak: "الإمساك",
+            kerahat_note: "المدد تقريبية وفق رئاسة الشؤون الدينية التركية (٤٠–٥٠ دقيقة بعد الشروق، ونحو ١٠ دقائق قبل الظهر، و٤٠–٥٠ دقيقة قبل الغروب)؛ ويعتمد الموقع ٤٥ / ١٠ / ٤٥ دقيقة.",
             time_sunrise: "الشروق",
             time_dhuhr: "الظهر",
             time_asr: "العصر",
@@ -2402,8 +2414,8 @@
     }
 
     async function fetchPrayerTimes(city) {
-        const tuneParam = "10,0,0,0,0,0"; 
-        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Turkey&method=13&tune=${tuneParam}`;
+        // Diyanet'in "İmsak" vakti = Aladhan'ın "Fajr" alanıdır (Aladhan'ın "Imsak" alanı Fajr'dan 10 dk öncedir, kullanılmaz).
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Turkey&method=13`;
         
         try {
             const response = await fetch(url);
@@ -2411,7 +2423,7 @@
             const data = await response.json();
             const times = data.data.timings;
 
-            document.getElementById('val-imsak').innerText = times.Imsak;
+            document.getElementById('val-imsak').innerText = times.Fajr;
             document.getElementById('val-gunes').innerText = times.Sunrise;
             document.getElementById('val-ogle').innerText = times.Dhuhr;
             document.getElementById('val-ikindi').innerText = times.Asr;
@@ -2558,17 +2570,20 @@
             const [gunesH, gunesM] = prayers[1].time.split(':').map(Number);
             let gunesDate = new Date();
             gunesDate.setHours(gunesH, gunesM, 0, 0);
-            let gunesKerahatEnd = new Date(gunesDate.getTime() + 45 * 60000);
+            // Kerahat süreleri (dk). KAYNAK: Diyanet (İslam ve İhsan, "Kerahet Vakti Ne Demek?"; el-Hidâye I, 265-269):
+            // doğuştan itibaren 40-50 dk; istiva: öğleye ~10 dk kala; batışa 40-50 dk kala. Aralık olduğu için 45/10/45 (yaklaşık).
+            const KERAHAT = { sunriseAfter: 45, dhuhrBefore: 10, maghribBefore: 45 };
+            let gunesKerahatEnd = new Date(gunesDate.getTime() + KERAHAT.sunriseAfter * 60000);
 
             const [ogleH, ogleM] = prayers[2].time.split(':').map(Number);
             let ogleDate = new Date();
             ogleDate.setHours(ogleH, ogleM, 0, 0);
-            let ogleKerahatStart = new Date(ogleDate.getTime() - 45 * 60000);
+            let ogleKerahatStart = new Date(ogleDate.getTime() - KERAHAT.dhuhrBefore * 60000);
 
             const [aksamH, aksamM] = prayers[4].time.split(':').map(Number);
             let aksamDate = new Date();
             aksamDate.setHours(aksamH, aksamM, 0, 0);
-            let aksamKerahatStart = new Date(aksamDate.getTime() - 45 * 60000);
+            let aksamKerahatStart = new Date(aksamDate.getTime() - KERAHAT.maghribBefore * 60000);
 
             let kTitle = "";
             let kTimer = "";
