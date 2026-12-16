@@ -1,5 +1,5 @@
 importScripts('/push-sw.js');
-const CACHE_NAME = 'ayetin-vakti-v7';
+const CACHE_NAME = 'ayetin-vakti-v8';
 
 // Kurulumda önceden indirilecek dosyalar (biri bulunamazsa kurulum durmaz)
 const assetsToCache = [
