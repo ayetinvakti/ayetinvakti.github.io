@@ -690,9 +690,6 @@
             .hos-title { font-size: 1.15rem; font-weight: 700; color: var(--text-color); }
         .hos-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
         .hos-next { font-size: 0.85rem; color: var(--accent-color); font-weight: 600; margin-top: 8px; }
-        .hos-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .hos-chip { background: color-mix(in srgb, var(--accent-color) 12%, transparent); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; touch-action: manipulation; }
-        .hos-chip.pri { border-color: var(--accent-color); }
         .hos-add { font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 8px; }
     </style>
 </head>
@@ -943,7 +940,6 @@
         <div class="hos-title" id="hos-title" dir="auto"></div>
         <div class="hos-sub" id="hos-sub"></div>
         <div class="hos-next" id="hos-next" style="display: none;"></div>
-        <div class="hos-chips" id="hos-chips"></div>
         <a class="hos-add" id="hos-add" href="ayarlar/" style="display: none;"></a>
     </div>
     <!-- İslam Dini ve Kültürü Bilgi Testi & Canlı Düello Kartı -->
@@ -2903,24 +2899,19 @@
 })();
 </script>
 <script>
-// Kişisel karşılama kartı: ismi Ayarlar'dan ('user_name', yalnızca cihazda) okur. Sıradaki vakit ana sayfanın kendi vakit kutularından, 5-5 sayısı 5-5 kartıyla aynı kayıttan hesaplanır.
+// Kişisel karşılama kartı: ismi Ayarlar'dan ('user_name', yalnızca cihazda) okur. Sıradaki vakit ana sayfanın kendi vakit kutularından hesaplanır.
 (function () {
     var T = {
         tr: { g: { m: "Hayırlı sabahlar", d: "Hayırlı günler", e: "Hayırlı akşamlar", n: "Hayırlı geceler", f: "Hayırlı Cumalar" },
               sub: "Hoş geldin, bugün ne yapalım?", next: "{p} {x} kaldı", h: "sa", mi: "dk", add: "İsmini ekle ›",
-              p: ["İmsak vaktine", "Güneşin doğuşuna", "Öğle vaktine", "İkindi vaktine", "Akşam vaktine", "Yatsı vaktine"],
-              c: { bes: "5-5 Namaz", quran: "Kur'an Oku", ayah: "Günün Ayeti", dhikr: "Zikirmatik" } },
+              p: ["İmsak vaktine", "Güneşin doğuşuna", "Öğle vaktine", "İkindi vaktine", "Akşam vaktine", "Yatsı vaktine"] },
         en: { g: { m: "Good morning", d: "Good afternoon", e: "Good evening", n: "Good evening", f: "Blessed Friday" },
               sub: "Welcome, what shall we do today?", next: "{x} until {p}", h: "h", mi: "min", add: "Add your name ›",
-              p: ["Fajr", "sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],
-              c: { bes: "5-5 Namaz", quran: "Read Qur'an", ayah: "Verse of the Day", dhikr: "Dhikr Counter" } },
+              p: ["Fajr", "sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] },
         ar: { g: { m: "صباح الخير", d: "نهارك سعيد", e: "مساء الخير", n: "مساء الخير", f: "جمعة مباركة" },
               sub: "أهلًا بك، ماذا نفعل اليوم؟", next: "بقي {x} على {p}", h: "س", mi: "د", add: "أضف اسمك ›",
-              p: ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"],
-              c: { bes: "5-5 Namaz", quran: "اقرأ القرآن", ayah: "آية اليوم", dhikr: "المسبحة" } }
+              p: ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"] }
     };
-    var HREF = { bes: "5-5-namaz/", quran: "kuran-oku/", ayah: "gunun-ayeti/", dhikr: "Zikirmatik/" }, ICON = { bes: "🕋", quran: "📖", ayah: "✨", dhikr: "📿" };
-    var lastSig = '';
     function lang() { var l = null; try { l = localStorage.getItem('user_lang'); } catch (e) {} return T[l] ? l : 'tr'; }
     function getName() { var v = ''; try { v = localStorage.getItem('user_name') || ''; } catch (e) {} return v.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, 20); }
     function pad(n) { return String(n).padStart(2, '0'); }
@@ -2942,12 +2933,6 @@
         var d2 = new Date(now); d2.setDate(d2.getDate() + 1); d2.setHours(+t[0][1], +t[0][2], 0, 0);
         return { i: 0, ms: d2 - now };
     }
-    function besCount(now) {   // 5-5 kartıyla aynı anahtar: yalnızca 5 farz
-        var y = now.getFullYear(), mo = now.getMonth(), d = now.getDate(), n = 0;
-        var key = y === 2026 ? 'kaba_build_v2_' + (mo + 1) + '_' + d : 'kaba_build_v3_' + y + '_' + (mo + 1) + '_' + d;
-        try { var a = JSON.parse(localStorage.getItem(key)); if (Array.isArray(a)) n = a.slice(0, 5).filter(Boolean).length; } catch (e) {}
-        return n;
-    }
     function render() {
         var card = document.getElementById('hos-card'); if (!card) return;
         var L = T[lang()], now = new Date(), name = getName(), set = function (id, v) { var e = document.getElementById(id); if (e) e.textContent = v; };
@@ -2962,21 +2947,12 @@
                 nx.textContent = L.next.replace('{p}', L.p[np.i]).replace('{x}', x); nx.style.display = '';
             } else nx.style.display = 'none';
         }
-        var bes = besCount(now), order = bes < 5 ? ['bes', 'quran', 'ayah', 'dhikr'] : ['quran', 'ayah', 'dhikr', 'bes'];
-        var sig = lang() + '|' + bes;
-        if (sig === lastSig) return;   // yalnızca değişince yeniden çiz: dokunma sırasında düğmeler yerinden oynamasın
-        lastSig = sig;
-        var box = document.getElementById('hos-chips'); if (!box) return;
-        box.innerHTML = order.map(function (k) {
-            var label = L.c[k] + (k === 'bes' ? ' • ' + bes + '/5' + (bes === 5 ? ' ✓' : '') : '');
-            return '<a class="hos-chip' + (k === 'bes' && bes < 5 ? ' pri' : '') + '" href="' + HREF[k] + '">' + ICON[k] + ' ' + label + '</a>';
-        }).join('');
     }
     window.renderHos = render;
     document.addEventListener('DOMContentLoaded', function () { render(); setInterval(render, 5000); });
-    window.addEventListener('storage', function (e) { if (!e.key || e.key === 'user_name' || e.key === 'user_lang' || e.key.indexOf('kaba_build_') === 0) { lastSig = ''; render(); } });
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastSig = ''; render(); } });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { lastSig = ''; render(); } });
+    window.addEventListener('storage', function (e) { if (!e.key || e.key === 'user_name' || e.key === 'user_lang') render(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) render(); });
 })();
 </script>
 <script>
